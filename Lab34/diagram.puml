@@ -1,0 +1,503 @@
+classDiagram
+    %% Интерфейсы
+    class Movable {
+        <<interface>>
+        +move(Location destination) void
+        +canMove() boolean
+    }
+
+    class Wearable {
+        <<interface>>
+        +wear(Korotyshka wearer) void
+        +takeOff(Korotyshka wearer) void
+        +isFashionable() boolean
+    }
+
+    class Readable {
+        <<interface>>
+        +read() String
+        +getContent() String
+    }
+
+    class StorableItem {
+        <<interface>>
+        +canBeStored() boolean
+        +getStorageSpace() int
+    }
+
+    %% Enum классы
+    class ClothingStyle {
+        <<enumeration>>
+        MODERN
+        CLASSIC
+        CASUAL
+        OLD_FASHIONED
+    }
+
+    class EmotionalState {
+        <<enumeration>>
+        CALM
+        ANGRY
+        FRUSTRATED
+        GUILTY
+        TROUBLED
+    }
+
+    class ConflictSeverity {
+        <<enumeration>>
+        MINOR
+        MODERATE
+        SEVERE
+        CRITICAL
+    }
+
+    class TrafficState {
+        <<enumeration>>
+        MOVING
+        STOPPED
+        CONGESTED
+    }
+
+    class InjuryType {
+        <<enumeration>>
+        BACK_OF_THE_HEAD_HIT
+        HAND_BITE
+        UNDER_EYE_BRUISE
+        STEPPED_ON_FOOT
+        +getArrestDays() int
+    }
+
+    class BookType {
+        <<enumeration>>
+        ANCIENT_LAWS
+        MODERN_LAWS
+        REGULATIONS
+        HISTORY
+    }
+
+    %% Record классы
+    class Location {
+        <<record>>
+        +String street
+        +int position
+        +Location(String street, int position)
+    }
+
+    class InjuryDetails {
+        <<record>>
+        +InjuryType type
+        +String description
+        +InjuryDetails(InjuryType type, String description)
+    }
+
+    class LawRecord {
+        <<record>>
+        +String offense
+        +int daysOfArrest
+        +String description
+        +LawRecord(String offense, int daysOfArrest, String description)
+    }
+
+    class ArrestInfo {
+        <<record>>
+        +Korotyshka arrested
+        +int totalDays
+        +ArrayList~InjuryDetails~ offenses
+        +ArrestInfo(Korotyshka arrested, int totalDays, ArrayList offenses)
+    }
+
+    %% Основные классы персонажей
+    class Korotyshka {
+        -String name
+        -Location location
+        -ClothingStyle clothingStyle
+        -EmotionalState emotionalState
+        -ArrayList~Clothing~ outfit
+        -ArrayList~InjuryDetails~ injuries
+        -boolean inCustody
+        +Korotyshka(String name)
+        +getName() String
+        +getLocation() Location
+        +setLocation(Location location)
+        +getClothingStyle() ClothingStyle
+        +setClothingStyle(ClothingStyle style)
+        +getEmotionalState() EmotionalState
+        +setEmotionalState(EmotionalState state)
+        +wearClothing(Clothing clothing)
+        +getOutfit() ArrayList~Clothing~
+        +addInjury(InjuryDetails injury)
+        +getInjuries() ArrayList~InjuryDetails~
+        +isInCustody() boolean
+        +setInCustody(boolean inCustody)
+        +stepOn(Korotyshka other) void
+        +insult(Korotyshka other) void
+        +equals(Object o) boolean
+        +hashCode() int
+        +toString() String
+    }
+
+    class Citizen {
+        -boolean aggressive
+        -int temperLevel
+        +Citizen(String name)
+        +isAggressive() boolean
+        +getTemperLevel() int
+        +increaseTemper() void
+        +hit(Korotyshka other, String bodyPart) void
+        +giveBruise(Korotyshka other, String location) void
+        +bite(Policeman policeman) void
+        +tryToEscape() boolean
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class Policeman {
+        -String badge
+        -boolean onDuty
+        -ArrayList~Korotyshka~ detained
+        -Conscience conscience
+        +Policeman(String name, String badge)
+        +getBadge() String
+        +isOnDuty() boolean
+        +setOnDuty(boolean onDuty)
+        +getConscience() Conscience
+        +getDetained() ArrayList~Korotyshka~
+        +askToDisperse() void
+        +grab(Korotyshka troublemaker) void
+        +drag(Korotyshka person, Location destination) void
+        +arrest(Korotyshka person, int days) ArrestInfo
+        +release(Korotyshka person) void
+        +getBitten() void
+        +getAngry() void
+        +goHome() void
+        +sleep() void
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class Spectator {
+        -int curiosityLevel
+        -boolean willingToMove
+        +Spectator(Location location)
+        +getCuriosityLevel() int
+        +isWillingToMove() boolean
+        +watchConflict(Conflict conflict) void
+        +refuseToDisperse() void
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    %% Классы предметов
+    class Clothing {
+        <<abstract>>
+        -String type
+        -String color
+        -ClothingStyle style
+        +Clothing(String type, String color, ClothingStyle style)
+        +getType() String
+        +getColor() String
+        +getStyle() ClothingStyle
+        +isNarrow() boolean
+        +isWide() boolean
+        +equals(Object o) boolean
+        +hashCode() int
+        +toString() String
+    }
+
+    class Pants {
+        -boolean wide
+        +Pants(String color, ClothingStyle style, boolean wide)
+        +isWide() boolean
+    }
+
+    class Jacket {
+        -boolean narrowSleeves
+        +Jacket(String color, ClothingStyle style, boolean narrowSleeves)
+        +isNarrow() boolean
+        +hasNarrowSleeves() boolean
+    }
+
+    class Book {
+        -String title
+        -BookType type
+        -ArrayList~LawRecord~ laws
+        -int ageYears
+        +Book(String title, BookType type)
+        +getTitle() String
+        +getType() BookType
+        +addLaw(LawRecord law)
+        +getLaws() ArrayList~LawRecord~
+        +findLaw(String offense) LawRecord
+        +getAgeYears() int
+        +canBeStored() boolean
+        +getStorageSpace() int
+        +equals(Object o) boolean
+        +hashCode() int
+        +toString() String
+    }
+
+    class AncientLawBook {
+        -boolean storedInCabinet
+        +AncientLawBook(String title)
+        +isStoredInCabinet() boolean
+        +retrieveFromCabinet() void
+        +calculateArrestDays(ArrayList~InjuryDetails~ offenses) int
+    }
+
+    class Cabinet {
+        -ArrayList~StorableItem~ items
+        -boolean locked
+        +Cabinet()
+        +addItem(StorableItem item)
+        +removeItem(StorableItem item) StorableItem
+        +isLocked() boolean
+        +lock() void
+        +unlock() void
+        +contains(StorableItem item) boolean
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class Room {
+        -String roomName
+        -String nickname
+        -boolean locked
+        -ArrayList~Korotyshka~ occupants
+        -int temperature
+        +Room(String roomName, String nickname)
+        +getRoomName() String
+        +getNickname() String
+        +isLocked() boolean
+        +lock() void
+        +unlock() void
+        +addOccupant(Korotyshka person)
+        +removeOccupant(Korotyshka person)
+        +getOccupants() ArrayList~Korotyshka~
+        +getTemperature() int
+        +equals(Object o) boolean
+        +hashCode() int
+        +toString() String
+    }
+
+    class Kholodilnik {
+        -String originStory
+        -boolean originKnown
+        +Kholodilnik()
+        +getOriginStory() String
+        +isOriginKnown() boolean
+        +confine(Korotyshka person) void
+        +hasNormalTemperature() boolean
+    }
+
+    class Cafeteria {
+        -String name
+        -ArrayList~Meal~ availableMeals
+        +Cafeteria(String name)
+        +addMeal(Meal meal)
+        +serveMeal(String mealType) Meal
+        +getAvailableMeals() ArrayList~Meal~
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class Meal {
+        -String type
+        -boolean hot
+        +Meal(String type, boolean hot)
+        +getType() String
+        +isHot() boolean
+        +serve(Korotyshka person) void
+        +canBeStored() boolean
+        +getStorageSpace() int
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    %% Классы событий и окружения
+    class Conflict {
+        -Korotyshka participant1
+        -Korotyshka participant2
+        -ConflictSeverity severity
+        -ArrayList~String~ insults
+        -ArrayList~InjuryDetails~ injuries
+        -boolean resolved
+        +Conflict(Korotyshka p1, Korotyshka p2)
+        +getSeverity() ConflictSeverity
+        +escalate() void
+        +addInsult(String insult)
+        +addInjury(InjuryDetails injury)
+        +isResolved() boolean
+        +resolve() void
+        +getParticipants() ArrayList~Korotyshka~
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class Crowd {
+        -ArrayList~Spectator~ spectators
+        -Location location
+        -boolean blocking
+        +Crowd(Location location)
+        +addSpectator(Spectator spectator)
+        +getSize() int
+        +isBlocking() boolean
+        +disperse() boolean
+        +formInstantly() void
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class Street {
+        -String name
+        -TrafficState trafficState
+        -ArrayList~Korotyshka~ pedestrians
+        +Street(String name)
+        +getName() String
+        +getTrafficState() TrafficState
+        +setTrafficState(TrafficState state)
+        +addPedestrian(Korotyshka person)
+        +removePedestrian(Korotyshka person)
+        +stopTraffic() void
+        +resumeTraffic() void
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class PoliceStation {
+        -String address
+        -ArrayList~Policeman~ officers
+        -Kholodilnik kholodilnik
+        -Cabinet cabinet
+        -Cafeteria cafeteria
+        +PoliceStation(String address)
+        +getKholodilnik() Kholodilnik
+        +getCabinet() Cabinet
+        +getCafeteria() Cafeteria
+        +addOfficer(Policeman officer)
+        +processArrest(ArrestInfo info) void
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    class Conscience {
+        -int guiltLevel
+        -boolean active
+        -ArrayList~String~ accusations
+        +Conscience()
+        +getGuiltLevel() int
+        +isActive() boolean
+        +activate() void
+        +deactivate() void
+        +torment(Policeman policeman) void
+        +addAccusation(String accusation)
+        +argue(String argument) void
+        +causeInsomnia() void
+        +equals(Object o) boolean
+        +hashCode() int
+    }
+
+    %% Классы исключений
+    class IllegalArrestException {
+        <<checked exception>>
+        -ArrestInfo arrestInfo
+        -String reason
+        +IllegalArrestException(String message, ArrestInfo info)
+        +getArrestInfo() ArrestInfo
+        +getReason() String
+        +getMessage() String
+    }
+
+    class ConflictEscalationException {
+        <<checked exception>>
+        -ConflictSeverity severity
+        -Conflict conflict
+        +ConflictEscalationException(String message, Conflict conflict)
+        +getSeverity() ConflictSeverity
+        +getConflict() Conflict
+        +getMessage() String
+    }
+
+    class RoomLockedException {
+        <<unchecked exception>>
+        -Room room
+        +RoomLockedException(String message, Room room)
+        +getRoom() Room
+        +getMessage() String
+    }
+
+    class ConscienceTormentException {
+        <<unchecked exception>>
+        -Conscience conscience
+        -int tormentLevel
+        +ConscienceTormentException(String message, Conscience conscience, int level)
+        +getConscience() Conscience
+        +getTormentLevel() int
+        +getMessage() String
+    }
+
+    %% Связи наследования
+    Korotyshka <|-- Citizen
+    Korotyshka <|-- Policeman
+    Korotyshka <|-- Spectator
+
+    Clothing <|-- Pants
+    Clothing <|-- Jacket
+
+    Book <|-- AncientLawBook
+
+    Room <|-- Kholodilnik
+
+    %% Реализация интерфейсов
+    Wearable <|.. Clothing
+    Readable <|.. Book
+    StorableItem <|.. Book
+    StorableItem <|.. Meal
+
+    %% Композиция и агрегация
+    Korotyshka *-- ClothingStyle
+    Korotyshka *-- EmotionalState
+    Korotyshka o-- Clothing
+    Korotyshka *-- InjuryDetails
+    Korotyshka *-- Location
+
+    Citizen *-- Conflict
+    Policeman *-- Conscience
+    Policeman o-- Korotyshka
+
+    Conflict *-- ConflictSeverity
+    Conflict *-- InjuryDetails
+    Conflict o-- Korotyshka
+
+    Crowd o-- Spectator
+    Crowd *-- Location
+
+    Street *-- TrafficState
+    Street o-- Korotyshka
+
+    Room o-- Korotyshka
+
+    PoliceStation *-- Kholodilnik
+    PoliceStation *-- Cabinet
+    PoliceStation *-- Cafeteria
+    PoliceStation o-- Policeman
+
+    Cabinet o-- StorableItem
+    Cafeteria o-- Meal
+
+    Book *-- BookType
+    Book *-- LawRecord
+    AncientLawBook o-- Cabinet
+
+    Clothing *-- ClothingStyle
+
+    ArrestInfo o-- Korotyshka
+    ArrestInfo *-- InjuryDetails
+
+    %% Связи исключений
+    IllegalArrestException o-- ArrestInfo
+    ConflictEscalationException o-- Conflict
+    RoomLockedException o-- Room
+    ConscienceTormentException o-- Conscience
+
+    %% Связи с enum типами
+    InjuryDetails o-- InjuryType
