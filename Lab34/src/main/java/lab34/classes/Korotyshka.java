@@ -2,7 +2,6 @@ package lab34.classes;
 
 import java.util.ArrayList;
 import java.util.Objects;
-
 import lab34.enums.ClothingStyle;
 import lab34.enums.EmotionalState;
 import lab34.interfaces.Movable;
@@ -10,13 +9,14 @@ import lab34.records.InjuryDetails;
 import lab34.records.Location;
 
 public class Korotyshka implements Movable {
+
     private String name;
     private Location location;
     private ClothingStyle clothingStyle;
     private EmotionalState emotionalState;
-    ArrayList<InjuryDetails> injuries;
-    ArrayList<Clothing> outfit;
-    boolean inCustody;
+    private ArrayList<InjuryDetails> injuries;
+    private ArrayList<Clothing> outfit;
+    private boolean inCustody;
 
     public Korotyshka(String name) {
         this.name = name;
@@ -70,16 +70,11 @@ public class Korotyshka implements Movable {
         this.inCustody = inCustody;
     }
 
-    public void stepOn(Korotyshka other) {
-        System.out.println(name + " наступил на ногу " + other.getName() + ".");
-        other.setEmotionalState(EmotionalState.ANGRY);
-        System.out.println(other.getName() + " рассердился.");
-    }
-
     public void insult(Korotyshka other) {
-        System.out.println(name + " начал обзывать " + other.getName() + " разными словами.");
+        System.out.println(
+            name + " начал обзывать " + other.getName() + " разными словами."
+        );
         other.setEmotionalState(EmotionalState.ANGRY);
-        System.out.println("Моментально образовалась толпа.");
     }
 
     public void wearClothing(Clothing clothing) {
@@ -89,7 +84,14 @@ public class Korotyshka implements Movable {
 
     public void addInjury(InjuryDetails injury) {
         injuries.add(injury);
-        System.out.println(name + " получил " + injury.injuryDescription() + ".");
+        System.out.println(
+            name + " получил " + injury.injuryDescription() + "."
+        );
+    }
+
+    public void inflictInjury(Korotyshka target, InjuryDetails injury) {
+        target.addInjury(injury);
+        System.out.println(name + "нанёс " + target.getName() + " травму " + injury.injuryDescription());
     }
 
     @Override

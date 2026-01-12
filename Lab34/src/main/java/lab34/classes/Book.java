@@ -82,11 +82,19 @@ public class Book implements StorableItem, Readable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Book book = (Book) o;
-        return Objects.equals(title, book.title) && type == book.type;
+        return ageYears == book.ageYears &&
+               type == book.type &&
+               Objects.equals(title, book.title) &&
+               Objects.equals(laws, book.laws);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(title, type);
+        return Objects.hash(title, type, ageYears, laws);
+    }
+
+    @Override
+    public String toString() {
+        return "Книга: " + title + " (" + type + ")";
     }
 }

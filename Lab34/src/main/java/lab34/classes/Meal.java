@@ -47,4 +47,9 @@ public class Meal implements StorableItem {
     public int hashCode() {
         return Objects.hash(type, hot);
     }
+
+    @Override
+    public String toString() {
+        return type + (hot ? " (горячий)" : " (холодный)");
+    }
 }

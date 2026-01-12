@@ -1,8 +1,11 @@
 package lab34.classes;
 
+import lab34.records.InjuryDetails;
+import lab34.enums.InjuryType;
 import java.util.Objects;
 
 public class Citizen extends Korotyshka {
+
     private boolean aggressive;
     private int temperLevel;
 
@@ -27,27 +30,21 @@ public class Citizen extends Korotyshka {
         }
     }
 
-    public void hit(Korotyshka other, String bodyPart) {
-        System.out.println(this.getName() + " ударил кулаком " + other.getName() + " по " + bodyPart + ".");
-        other.setEmotionalState(lab34.enums.EmotionalState.ANGRY);
+    public void increaseTemperOnInjury(Korotyshka target, InjuryDetails injury) {
+        inflictInjury(target, injury);
         increaseTemper();
-    }
-
-    public void giveBruise(Korotyshka other, String location) {
-        System.out.println(this.getName() + " подставил синяк под глазом " + other.getName() + ".");
-        other.setEmotionalState(lab34.enums.EmotionalState.ANGRY);
-        increaseTemper();
-    }
-
-    public void bite(Policeman policeman) {
-        System.out.println(this.getName() + " укусил милиционера " + policeman.getName() + " за руку.");
-        policeman.getBitten();
-        increaseTemper();
+        target.setEmotionalState(lab34.enums.EmotionalState.ANGRY);
     }
 
     public boolean tryToEscape() {
         System.out.println(this.getName() + " попытался вырваться.");
-        return true;
+        boolean escaped = Math.random() > 0.5;
+        if (escaped) {
+            System.out.println(this.getName() + " удалось вырваться!");
+        } else {
+            System.out.println(this.getName() + " не удалось вырваться.");
+        }
+        return escaped;
     }
 
     @Override
@@ -60,5 +57,15 @@ public class Citizen extends Korotyshka {
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), aggressive, temperLevel);
+    }
+
+    @Override
+    public String toString() {
+        return (
+            "Горожанин " +
+            this.getName() +
+            " находящийся по адресу " +
+            this.getLocation().toString()
+        );
     }
 }

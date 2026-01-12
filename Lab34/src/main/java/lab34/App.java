@@ -2,9 +2,10 @@ package lab34;
 
 import lab34.classes.*;
 import lab34.enums.*;
-import lab34.exceptions.*;
-import lab34.interfaces.*;
+import lab34.exceptions.IllegalArrestException;
 import lab34.records.*;
+
+import java.util.ArrayList;
 
 public class App {
 
@@ -14,11 +15,20 @@ public class App {
         Location streetLocation = new Location("Улица", 1);
         Street street = new Street("Центральная улица");
 
+        int supchikTemper = (int) (Math.random() * 3);
         Citizen supchik = new Citizen("Супчик");
+        for (int i = 0; i < supchikTemper; i++) {
+            supchik.increaseTemper();
+        }
+
         supchik.setLocation(streetLocation);
         street.addPedestrian(supchik);
 
+        int krendelekTemper = (int) (Math.random() * 3);
         Citizen krendelek = new Citizen("Кренделек");
+        for (int i = 0; i < krendelekTemper; i++) {
+            krendelek.increaseTemper();
+        }
         krendelek.setLocation(streetLocation);
         street.addPedestrian(krendelek);
 
@@ -35,52 +45,73 @@ public class App {
 
         System.out.println("Оба были одеты по самой последней моде.\n");
 
-        supchik.stepOn(krendelek);
+        InjuryDetails footInjury = new InjuryDetails(InjuryType.STEPPED_ON_FOOT, "наступание на ногу");
+        supchik.inflictInjury(krendelek, footInjury);
+        krendelek.setEmotionalState(EmotionalState.ANGRY);
         System.out.println("Они не хотели уступить друг другу дорогу.\n");
 
         supchik.insult(krendelek);
 
+        Conflict conflict = new Conflict(supchik, krendelek);
+
+        int crowdSize = (int) (Math.random() * 10) + 1;
         Crowd crowd = new Crowd(streetLocation);
+        for (int i = 0; i < crowdSize; i++) {
+            crowd.addSpectator(new Spectator(streetLocation));
+        }
         crowd.formInstantly();
+
+        for (int i = 0; i < crowd.getSize(); i++) {
+            crowd.getSpectators().get(i).watchConflict(conflict);
+        }
 
         street.stopTraffic();
 
         Policeman sapozhkin = new Policeman("Сапожкин", "001");
         sapozhkin.setLocation(streetLocation);
-        sapozhkin.askToDisperse();
+        sapozhkin.askToDisperse(crowd);
 
-        supchik.hit(krendelek, "затылку");
-        supchik.giveBruise(krendelek, "под глазом");
-
-        InjuryDetails headHit = new InjuryDetails(InjuryType.BACK_OF_THE_HEAD_HIT, "удар по затылку");
-        InjuryDetails bruise = new InjuryDetails(InjuryType.UNDER_EYE_BRUISE, "синяк под глазом");
-        krendelek.addInjury(headHit);
-        krendelek.addInjury(bruise);
+        InjuryDetails headInjury = new InjuryDetails(InjuryType.BACK_OF_THE_HEAD_HIT, "удар по затылку");
+        supchik.increaseTemperOnInjury(krendelek, headInjury);
+        
+        InjuryDetails eyeInjury = new InjuryDetails(InjuryType.UNDER_EYE_BRUISE, "синяк под глазом");
+        supchik.increaseTemperOnInjury(krendelek, eyeInjury);
 
         sapozhkin.grab(supchik);
         sapozhkin.drag(supchik, new Location("Отделение милиции", 1));
 
         supchik.tryToEscape();
-        supchik.bite(sapozhkin);
+        InjuryDetails handBiteInjury = new InjuryDetails(InjuryType.HAND_BITE, "укус руки");
+        supchik.increaseTemperOnInjury(sapozhkin, handBiteInjury);
+        sapozhkin.getBitten();
 
         sapozhkin.getAngry();
 
         PoliceStation station = new PoliceStation("ул. Милицейская, 1");
         station.addOfficer(sapozhkin);
+        if (Math.random() > 0.9) {
+            station.getKholodilnik().lock();
+        }
 
         AncientLawBook ancientBook = new AncientLawBook("Старинные законы");
         ancientBook.retrieveFromCabinet();
 
-        int arrestDays = ancientBook.calculateArrestDays(krendelek.getInjuries());
+        ArrayList<InjuryDetails> allInjuriesBySupchik = new ArrayList<>();
+        allInjuriesBySupchik.addAll(krendelek.getInjuries());
+        allInjuriesBySupchik.addAll(sapozhkin.getInjuries());
 
-        ArrestInfo arrestInfo = sapozhkin.arrest(supchik, arrestDays);
+        ArrestInfo arrestInfo = sapozhkin.arrest(supchik, allInjuriesBySupchik);
 
-        station.getKholodilnik().lock();
-        station.getKholodilnik().confine(supchik);
+        try {
+            station.processArrest(arrestInfo);
+        } catch (IllegalArrestException e) {
+            System.out.println(e.getMessage());
+        }
 
         Meal dinner = new Meal("ужин", true);
         station.getCafeteria().addMeal(dinner);
-        station.getCafeteria().serveMeal("ужин");
+        Meal servedMeal = station.getCafeteria().serveMeal("ужин");
+        servedMeal.serve(supchik);
 
         sapozhkin.goHome();
         sapozhkin.sleep();

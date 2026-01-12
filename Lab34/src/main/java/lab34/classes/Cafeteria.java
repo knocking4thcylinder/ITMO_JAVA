@@ -35,11 +35,12 @@ public class Cafeteria {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Cafeteria cafeteria = (Cafeteria) o;
-        return Objects.equals(name, cafeteria.name);
+        return Objects.equals(name, cafeteria.name) &&
+               Objects.equals(availableMeals, cafeteria.availableMeals);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name);
+        return Objects.hash(name, availableMeals);
     }
 }

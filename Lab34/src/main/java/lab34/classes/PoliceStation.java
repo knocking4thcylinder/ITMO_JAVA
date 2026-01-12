@@ -1,11 +1,14 @@
 package lab34.classes;
 
+import lab34.exceptions.IllegalArrestException;
+import lab34.exceptions.RoomLockedException;
+import lab34.records.ArrestInfo;
+
 import java.util.ArrayList;
 import java.util.Objects;
 
-import lab34.records.ArrestInfo;
-
 public class PoliceStation {
+
     private String address;
     private ArrayList<Policeman> officers;
     private Kholodilnik kholodilnik;
@@ -36,9 +39,33 @@ public class PoliceStation {
         officers.add(officer);
     }
 
-    public void processArrest(ArrestInfo info) {
-        System.out.println("В отделении милиции по адресу " + address + " обработали арест: " + info.arrestedKorotyshka() + " на " + info.totalArrestDays() + " суток.");
-        kholodilnik.confine(info.arrestedKorotyshka());
+    public void processArrest(ArrestInfo info) throws IllegalArrestException {
+        if (info.totalArrestDays() > 7) {
+            throw new IllegalArrestException("Необоснованно большое количество дней ареста", info);
+        }
+        System.out.println(
+                "В отделении милиции по адресу "
+                        + address
+                        + " обработали арест: "
+                        + info.arrestedKorotyshka()
+                        + " на "
+                        + info.totalArrestDays()
+                        + " суток.");
+        try {
+            kholodilnik.confine(info.arrestedKorotyshka());
+        } catch (RoomLockedException e) {
+            System.out.println(e.getMessage());
+            kholodilnik.unlock();
+            System.out.println(
+                    "Сапожкин достаёт ключ из своего кармана и " + "отпирает холодильник");
+            try {
+                kholodilnik.confine(info.arrestedKorotyshka());
+            } catch (RoomLockedException e1) {
+                throw new AssertionError(kholodilnik.getNickname() + " не может быть заперт", e1);
+            }
+        }
+        System.out.println("Сапожкин запирает холодильник");
+        kholodilnik.lock();
     }
 
     @Override
@@ -46,11 +73,15 @@ public class PoliceStation {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         PoliceStation that = (PoliceStation) o;
-        return Objects.equals(address, that.address);
+        return Objects.equals(address, that.address) &&
+               Objects.equals(officers, that.officers) &&
+               Objects.equals(kholodilnik, that.kholodilnik) &&
+               Objects.equals(cabinet, that.cabinet) &&
+               Objects.equals(cafeteria, that.cafeteria);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(address);
+        return Objects.hash(address, officers, kholodilnik, cabinet, cafeteria);
     }
 }

@@ -62,4 +62,10 @@ public class Conscience {
     public int hashCode() {
         return Objects.hash(guiltLevel, active, accusations);
     }
+
+    @Override
+    public String toString() {
+        return "Совесть (активна: " + active + ", уровень вины: " + guiltLevel + ")";
+    }
 }
+

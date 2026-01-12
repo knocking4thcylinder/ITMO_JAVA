@@ -3,6 +3,7 @@ package lab34.exceptions;
 import lab34.classes.Conscience;
 
 public class ConscienceTormentException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
     private Conscience conscience;
     private int tormentLevel;
 
@@ -22,6 +23,6 @@ public class ConscienceTormentException extends RuntimeException {
 
     @Override
     public String getMessage() {
-        return "Совесть донимает на уровне " + tormentLevel;
+        return super.getMessage() + ": Совесть донимает на уровне " + tormentLevel;
     }
 }

@@ -51,11 +51,13 @@ public class Street {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Street street = (Street) o;
-        return Objects.equals(name, street.name);
+        return Objects.equals(name, street.name) &&
+               trafficState == street.trafficState &&
+               Objects.equals(pedestrians, street.pedestrians);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name);
+        return Objects.hash(name, trafficState, pedestrians);
     }
 }

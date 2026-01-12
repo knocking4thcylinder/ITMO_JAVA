@@ -2,7 +2,9 @@ package lab34.exceptions;
 
 import lab34.classes.Room;
 
-public class RoomLockedException extends RuntimeException {
+public class RoomLockedException extends Exception {
+
+    private static final long serialVersionUID = 1L;
     private Room room;
 
     public RoomLockedException(String message, Room room) {
@@ -16,6 +18,8 @@ public class RoomLockedException extends RuntimeException {
 
     @Override
     public String getMessage() {
-        return "Комната " + room.getRoomName() + " заперта";
+        return (
+            super.getMessage() + ": Комната " + room.getRoomName() + " заперта"
+        );
     }
 }

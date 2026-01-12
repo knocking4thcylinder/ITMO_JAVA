@@ -4,6 +4,8 @@ import lab34.classes.Conflict;
 import lab34.enums.ConflictSeverity;
 
 public class ConflictEscalationException extends Exception {
+
+    private static final long serialVersionUID = 1L;
     private ConflictSeverity severity;
     private Conflict conflict;
 
@@ -23,6 +25,12 @@ public class ConflictEscalationException extends Exception {
 
     @Override
     public String getMessage() {
-        return "Конфликт обострился до уровня " + severity + ": " + conflict;
+        return (
+            super.getMessage() +
+            ": Конфликт обострился до уровня " +
+            severity +
+            ": " +
+            conflict
+        );
     }
 }

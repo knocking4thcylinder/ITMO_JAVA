@@ -64,11 +64,15 @@ public class Room {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Room room = (Room) o;
-        return locked == room.locked && Objects.equals(roomName, room.roomName);
+        return locked == room.locked &&
+               temperature == room.temperature &&
+               Objects.equals(roomName, room.roomName) &&
+               Objects.equals(nickname, room.nickname) &&
+               Objects.equals(occupants, room.occupants);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(roomName, locked);
+        return Objects.hash(roomName, nickname, locked, temperature, occupants);
     }
 }

@@ -1,9 +1,9 @@
 package lab34.classes;
 
+import lab34.records.Location;
+
 import java.util.ArrayList;
 import java.util.Objects;
-
-import lab34.records.Location;
 
 public class Crowd {
     private ArrayList<Spectator> spectators;
@@ -17,39 +17,29 @@ public class Crowd {
     }
 
     public void addSpectator(Spectator spectator) {
-        spectators.add(spectator);
+        this.spectators.add(spectator);
         if (spectators.size() > 5) {
-            blocking = true;
+            this.blocking = true;
         }
+    }
+
+    public void removeSpectator(Spectator spectator) {
+        this.spectators.remove(spectator);
     }
 
     public int getSize() {
-        return spectators.size();
+        return this.spectators.size();
+    }
+
+    public ArrayList<Spectator> getSpectators() {
+        return this.spectators;
     }
 
     public boolean isBlocking() {
-        return blocking;
-    }
-
-    public boolean disperse() {
-        int willingToLeave = 0;
-        for (Spectator s : spectators) {
-            if (s.isWillingToMove()) {
-                willingToLeave++;
-            }
-        }
-        if (willingToLeave == spectators.size()) {
-            spectators.clear();
-            blocking = false;
-            System.out.println("Толпа разошлась.");
-            return true;
-        }
-        System.out.println("Толпа не расходится.");
-        return false;
+        return this.blocking;
     }
 
     public void formInstantly() {
-        spectators.clear();
         blocking = true;
         System.out.println("Моментально образовалась толпа.");
     }
@@ -59,7 +49,9 @@ public class Crowd {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Crowd crowd = (Crowd) o;
-        return blocking == crowd.blocking && Objects.equals(spectators, crowd.spectators) && Objects.equals(location, crowd.location);
+        return blocking == crowd.blocking
+                && Objects.equals(spectators, crowd.spectators)
+                && Objects.equals(location, crowd.location);
     }
 
     @Override

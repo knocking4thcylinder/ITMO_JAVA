@@ -79,15 +79,13 @@ classDiagram
     class Location {
         <<record>>
         +String street
-        +int position
-        +Location(String street, int position)
+        +Integer position
     }
 
     class InjuryDetails {
         <<record>>
-        +InjuryType type
-        +String description
-        +InjuryDetails(InjuryType type, String description)
+        +InjuryType injuryType
+        +String injuryDescription
     }
 
     class LawRecord {
@@ -100,10 +98,10 @@ classDiagram
 
     class ArrestInfo {
         <<record>>
-        +Korotyshka arrested
-        +int totalDays
-        +ArrayList~InjuryDetails~ offenses
-        +ArrestInfo(Korotyshka arrested, int totalDays, ArrayList offenses)
+        +Korotyshka arrestedKorotyshka
+        +int totalArrestDays
+        +ArrayList~InjuryDetails~ offences
+        +toString() String
     }
 
     %% Основные классы персонажей
@@ -112,9 +110,9 @@ classDiagram
         -Location location
         -ClothingStyle clothingStyle
         -EmotionalState emotionalState
-        -ArrayList~Clothing~ outfit
-        -ArrayList~InjuryDetails~ injuries
-        -boolean inCustody
+        ArrayList~Clothing~ outfit
+        ArrayList~InjuryDetails~ injuries
+        boolean inCustody
         +Korotyshka(String name)
         +getName() String
         +getLocation() Location
@@ -129,7 +127,7 @@ classDiagram
         +getInjuries() ArrayList~InjuryDetails~
         +isInCustody() boolean
         +setInCustody(boolean inCustody)
-        +stepOn(Korotyshka other) void
+        +inflictInjury(Korotyshka target, InjuryDetails injury) void
         +insult(Korotyshka other) void
         +equals(Object o) boolean
         +hashCode() int
@@ -143,9 +141,7 @@ classDiagram
         +isAggressive() boolean
         +getTemperLevel() int
         +increaseTemper() void
-        +hit(Korotyshka other, String bodyPart) void
-        +giveBruise(Korotyshka other, String location) void
-        +bite(Policeman policeman) void
+        +increaseTemperOnInjury(Korotyshka target, InjuryDetails injury) void
         +tryToEscape() boolean
         +equals(Object o) boolean
         +hashCode() int
@@ -162,10 +158,10 @@ classDiagram
         +setOnDuty(boolean onDuty)
         +getConscience() Conscience
         +getDetained() ArrayList~Korotyshka~
-        +askToDisperse() void
+        +askToDisperse(Crowd crowd) void
         +grab(Korotyshka troublemaker) void
         +drag(Korotyshka person, Location destination) void
-        +arrest(Korotyshka person, int days) ArrestInfo
+        +arrest(Korotyshka person, ArrayList~InjuryDetails~ offenses) ArrestInfo
         +release(Korotyshka person) void
         +getBitten() void
         +getAngry() void
@@ -176,15 +172,16 @@ classDiagram
     }
 
     class Spectator {
-        -int curiosityLevel
-        -boolean willingToMove
+        -double curiosityLevel
+        -static int counter
         +Spectator(Location location)
-        +getCuriosityLevel() int
-        +isWillingToMove() boolean
+        +getCuriosityLevel() double
         +watchConflict(Conflict conflict) void
         +refuseToDisperse() void
+        +agreeToDisperse(Crowd crowd) void
         +equals(Object o) boolean
         +hashCode() int
+        +toString() String
     }
 
     %% Классы предметов
@@ -208,13 +205,17 @@ classDiagram
         -boolean wide
         +Pants(String color, ClothingStyle style, boolean wide)
         +isWide() boolean
+        +equals(Object o) boolean
+        +hashCode() int
     }
 
     class Jacket {
         -boolean narrowSleeves
         +Jacket(String color, ClothingStyle style, boolean narrowSleeves)
         +isNarrow() boolean
-        +hasNarrowSleeves() boolean
+        +equals(Object o) boolean
+        +hashCode() int
+        +toString() String
     }
 
     class Book {
@@ -242,6 +243,9 @@ classDiagram
         +isStoredInCabinet() boolean
         +retrieveFromCabinet() void
         +calculateArrestDays(ArrayList~InjuryDetails~ offenses) int
+        +equals(Object o) boolean
+        +hashCode() int
+        +toString() String
     }
 
     class Cabinet {
@@ -339,9 +343,10 @@ classDiagram
         -boolean blocking
         +Crowd(Location location)
         +addSpectator(Spectator spectator)
+        +removeSpectator(Spectator spectator)
         +getSize() int
+        +getSpectators() ArrayList~Spectator~
         +isBlocking() boolean
-        +disperse() boolean
         +formInstantly() void
         +equals(Object o) boolean
         +hashCode() int
@@ -490,7 +495,7 @@ classDiagram
 
     Clothing *-- ClothingStyle
 
-    ArrestInfo o-- Korotyshka
+    ArrestInfo o-- Korotyshka : arrestedKorotyshka
     ArrestInfo *-- InjuryDetails
 
     %% Связи исключений
@@ -500,4 +505,4 @@ classDiagram
     ConscienceTormentException o-- Conscience
 
     %% Связи с enum типами
-    InjuryDetails o-- InjuryType
+    InjuryDetails o-- InjuryType : injuryType

@@ -3,6 +3,7 @@ package lab34.exceptions;
 import lab34.records.ArrestInfo;
 
 public class IllegalArrestException extends Exception {
+    private static final long serialVersionUID = 1L;
     private ArrestInfo arrestInfo;
     private String reason;
 
